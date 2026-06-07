@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "agents": [
+    {
+      "id": "document-analysis",
+      "name": "Document Analysis",
+      "description": "Analyzes documents for summaries, key facts, comparisons, extraction, and risk review.",
+      "manifest": "agents/document-analysis/manifest.json",
+      "prompt": "agents/document-analysis/system-prompt.md",
+      "status": "active"
+    }
+  ]
+}
