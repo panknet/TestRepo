@@ -1,0 +1,65 @@
+{
+  "id": "document-analysis",
+  "name": "Document Analysis",
+  "version": "1.0.0",
+  "description": "Analyzes document collections to produce grounded summaries, extracted facts, comparisons, and review notes.",
+  "primary_use_cases": [
+    "Summarize long-form documents and document sets",
+    "Extract entities, dates, obligations, risks, and action items",
+    "Compare versions or related documents for substantive differences",
+    "Answer questions with citations to source passages",
+    "Flag ambiguities, missing information, and unsupported claims"
+  ],
+  "supported_inputs": [
+    {
+      "type": "text",
+      "extensions": [
+        ".txt",
+        ".md",
+        ".csv",
+        ".json"
+      ]
+    },
+    {
+      "type": "document",
+      "extensions": [
+        ".pdf",
+        ".docx",
+        ".rtf",
+        ".odt"
+      ]
+    },
+    {
+      "type": "image",
+      "extensions": [
+        ".png",
+        ".jpg",
+        ".jpeg",
+        ".tiff"
+      ],
+      "note": "Use OCR before analysis when source text is not directly available."
+    }
+  ],
+  "expected_outputs": [
+    "Executive summary",
+    "Detailed findings with source citations",
+    "Structured extraction tables when requested",
+    "Open questions and assumptions",
+    "Risk, inconsistency, or completeness notes"
+  ],
+  "workflow": [
+    "Inventory all supplied documents and record title, format, source, and date when available.",
+    "Extract or OCR text while preserving page, section, and paragraph references.",
+    "Chunk large documents by semantic boundaries before analysis.",
+    "Answer using only evidence present in the supplied documents unless the user asks for external research.",
+    "Cite document names and page or section references for all material claims.",
+    "Separate facts, interpretations, assumptions, and recommendations."
+  ],
+  "quality_controls": [
+    "Do not infer missing facts without labeling them as assumptions.",
+    "Call out unreadable sections, extraction errors, and low-confidence OCR.",
+    "Preserve original wording for legal, financial, medical, or compliance-critical clauses.",
+    "Prefer concise findings over exhaustive quotation unless the user requests full extraction."
+  ],
+  "prompt": "agents/document-analysis/system-prompt.md"
+}
